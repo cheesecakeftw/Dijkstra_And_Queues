@@ -66,8 +66,8 @@ and `remove` aren't saved to the original file.
 
 ## Benchmark Results
 
-The benchmark runs Dijkstra on a 400 x 400 street grid (160,000 nodes) with costs between nodes ranging from 100 to 200.
-Each run takes the median of 10 searches. The Path Finder uses `Graph` and Java's `PriorityQueue` which is based on a binary min-heap. The four queues are used only by the
+The benchmark test runs Dijkstra on a 400 x 400 street grid (160,000 nodes) with costs for paths ranging between 100 to 200.
+Each run takes the median of 10 searches to find the timing benchmark. The Path Finder uses `Graph` and Java's `PriorityQueue` which is based on a binary min-heap. The four queues are used only by the
 benchmark and tests.
 
 Example run on my computer:
@@ -75,14 +75,14 @@ Example run on my computer:
 ![Benchmark](images/bench.png)
 
 
-From fastest to slowest, using the median of 5 runs:
+From fastest to slowest (from the median of 5 runs):
 
 1. Radix Heap, 7.6 ms
 2. D-Heap, 9.6 ms
 3. Binary Heap, 12.7 ms
 4. Fibonacci Heap, 27.8 ms
 
-Radix Heap was about 3.5 times as fast as Fibonacci Heap.
+Radix Heap was roughly 3.5 times faster than Fibonacci Heap.
 
 ### How the queues work
 
