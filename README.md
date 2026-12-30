@@ -1,4 +1,4 @@
-# Dijkstra's Algorithm and Different Queues
+# Dijkstra's Algorithm and 4 Types of Queues
 
 ## About The Project
 
