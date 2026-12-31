@@ -76,10 +76,10 @@ Radix Heap was roughly 3.5 times faster than Fibonacci Heap.
 
 ### How the 4 queues work
 
-- **Binary Heap:** binary min heap that adds a copy of a node instead of lowering a key
-- **D-Heap:** 4-ary min heap that tracks where each node is and it can lower keys
-- **Fibonacci Heap:** group of trees that are only merged on calling pop
-- **Radix Heap:** buckets sorted by bits where keys can't be lesser in value than the last one popped
+- Binary Heap: binary min heap that adds a copy of a node instead of lowering a key
+- D-Heap: 4-ary min heap that tracks where each node is and it can lower keys
+- Fibonacci Heap: group of trees that are only merged on calling pop
+- Radix Heap: buckets sorted by bits where keys can't be lesser in value than the last one popped
 
 ### Comparison
 
