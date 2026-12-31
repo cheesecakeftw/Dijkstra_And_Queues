@@ -3,23 +3,13 @@
 ## About The Project
 
 Dijkstra's algorithm finds the cheapest path in a weighted graph. Most of its speed depends on the
-priority queue used in its implementation. This project has:
+priority queue used in its implementation. This project consists of:
 
 - A command line interface for Dijkstra's Algorithm
 - Four priority queues written from scratch (Binary Heap, D-Heap, Fibonacci Heap and Radix Heap)
 - A benchmark that compares the four queues on a randomly created street grid
 
-## Getting Started
-
-### Prerequisites
-
-JDK 17 or newer. Check version with:
-
-```sh
-java -version
-```
-
-### Installation
+## Installing the program
 
 ```sh
 git clone https://github.com/cheesecakeftw/Dijkstra_And_Queues.git
@@ -27,7 +17,7 @@ cd Dijkstra_And_Queues
 javac -d out src/*.java src/queues/*.java
 ```
 
-### Running
+## Running the program
 
 ```sh
 java -cp out dijkstrasmap.Main             # route planner with in-built example map
@@ -36,7 +26,7 @@ java -cp out dijkstrasmap.Main bench       # Benchmark to compare the different 
 java -cp out dijkstrasmap.Main test        # run tests
 ```
 
-## Usage
+## Using the program
 
 ### CLI commands
 
@@ -84,7 +74,7 @@ From fastest to slowest (from the median of 5 runs):
 
 Radix Heap was roughly 3.5 times faster than Fibonacci Heap.
 
-### How the queues work
+### How the 4 queues work
 
 - **Binary Heap:** binary min heap that adds a copy of a node instead of lowering a key
 - **D-Heap:** 4-ary min heap that tracks where each node is and it can lower keys
@@ -93,11 +83,11 @@ Radix Heap was roughly 3.5 times faster than Fibonacci Heap.
 
 ### Comparison
 
-- **Radix Heap is fastest:** It puts keys in buckets by their bits instead of comparing them up and
+- Radix Heap is fastest because it puts keys in buckets by their bits instead of comparing them through shifting up and
   down a tree like in the other heaps which constantly shift elements. It only works because Dijkstra never adds a key smaller than the last one popped because of the way it works
-- **D-Heap is the second fastest:** It has 4 children per node which makes the tree shallower than a binary one. That means that it has to shift elements up and down lesser. For its implementation we use  plain arrays.
-- **Binary Heap is the second slowest:** It stores an object for every entry and keeps old copies too. That is why it's slower than the D-Heap. Also, it requires more shifting since each node can only have at most 2 children.
-- **Fibonacci Heap is slowest:** It has the best bound for lowering a key but that doesn't help much on this grid because only about 1 in 5 nodes have to have their key lowered since path costs aren't that variable. Each pop also has to merge trees and follow many links between nodes making it slower than the other three.
+- D-Heap is the second fastest because it has 4 children per node which makes the tree shallower than a binary one. That means that it has to shift elements up and down lesser. For its implementation we use  plain arrays.
+- Binary Heap is the second slowest because it stores an object for every entry and keeps the old copies too. That is why it's slower than the D-Heap. Also, it requires more shifting since each node can only have at most 2 children.
+- Fibonacci Heap is the slowest even though it has the best bound for lowering a key, that doesn't help much on this grid because only about 1 in 5 nodes have to have their key lowered since path costs aren't that variable. Each pop also has to merge trees and follow many links between nodes making it slower than the other three.
 
 Note: These results are for one kind of graph on one computer. A graph with many more edges per node would
 lower keys more often and could change the gaps.
