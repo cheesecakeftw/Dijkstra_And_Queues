@@ -109,4 +109,4 @@ the same distances.
 
 ![Tests](images/test.png)
 
-([Back to top](#dijkstras-algorithm-and-different-queues))
+([Back to top](#dijkstras-algorithm-and-4-types-of-queues))
